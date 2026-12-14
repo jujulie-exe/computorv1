@@ -1,7 +1,10 @@
 #include "include/SquareRootSolver.hpp"
+#include "include-test/TestSquareRootSolver.hpp"
+#include "include-test/EnumErrorCode.hpp"
+#include  "include/MathHelper.hpp"
 #include <cmath>
 static double _relative_error(double const real, double const aprox){
-  return std::fabs(real - aprox) / real;
+  return MathHelper::fabs(real - aprox) / real;
 }
 
 static bool _almost_equal(double const real, double const aprox){
@@ -10,7 +13,7 @@ static bool _almost_equal(double const real, double const aprox){
 
 using Solver = void (*)(double const, double* const);
 
-bool test_square_solver( Solver solver ){
+bool Test::SquareRootSolver::compare_square_solver_with_groud_truth( Solver solver ){
 std::vector<double> sources{4.0, 9.0, 16.0, 25.0, -11, 100, 321, 2, -200};
 std::vector<double> results.resize(source.size());
 
@@ -34,12 +37,12 @@ for (size_t i = 0, i < source.size(); ++i){
 return true;
 }
 
-int const run_test_solver( void ){
+int const Test::SquareRootSolver::run_solver( void ){
   if (test_square_solver(SquareRootSolver::newton_raphson) == false){
-    return ErrorCode.newton_raphson
+    return ErrorCode.NEWTON
   }
   if (test_square_solver(SquareRootSolver::halley_metods) == false){
-    return ErrorCode.halley_metods
+    return ErrorCode.HALLEY
   }
 }
 
