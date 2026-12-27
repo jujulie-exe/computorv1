@@ -1,7 +1,8 @@
-#include "includes-test/TestSquareRootSolver.hpp"
+#include "include-test/TestSquareRootSolver.hpp"
 
 int main( void ) {
-  return Test::SquareRootSolver::run_solver();
+  std::cout << "Running test_square_root_solver.cpp" << std::endl;
+return Test::SquareRootSolver::run_solver();
 }
 
 // end of file

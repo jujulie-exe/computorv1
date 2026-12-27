@@ -4,8 +4,8 @@
 
 namespace  SquareRootSolver{
 
-void halley_metods(double const source, double* const result);
-void newton_raphson(double const source, double* const result);
+int halley_metods(double const source, double* const result);
+int newton_raphson(double const source, double* const result);
 
 namespace  Implentation{
 

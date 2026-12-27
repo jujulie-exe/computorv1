@@ -1,7 +1,7 @@
 #include "include/SquareRootSolver.hpp"
-#include "include/MathHelper.hpp"
+#include "include/MathHelp.hpp"
 
-bool SquareRootSolver::Implemenation::_verify_init(double const source, double  *const result){
+bool SquareRootSolver::Implentation::_verify_init(double const source, double  *const result){
     if (result == nullptr)
         return false;
 
@@ -13,48 +13,54 @@ bool SquareRootSolver::Implemenation::_verify_init(double const source, double  
 
 }
 
-bool SquareRootSolver::Implementation::_is_break_condition(double const current, double const next, double const eps){
+bool SquareRootSolver::Implentation::_is_break_condition(double const current, double const next, double const eps){
   return (next == current || MathHelper::fabs(current - next) <= eps * MathHelper::fabs(next));
 }
 
-void SquareRootSolver::newton_raphson(double const source, double* const result) {
-    if (Implementation::_verify_init(source, result) == false)
+int SquareRootSolver::newton_raphson(double const source, double* const result) {
+    if (Implentation::_verify_init(source, result) == false){
+      return -1;
+    }
 
     double current = (source > 1.0 ? source : 1.0) / 2.0;
     constexpr double eps = 1e-15;
-
+    int iteration = 0;
 
     while (true) {
         double const next = (current + source / current) / 2.0;
-        if (Implementation::_is_break_condition(current, next, eps)) {
+        if (Implentation::_is_break_condition(current, next, eps)) {
             *result = next;
-            return;
+            return iteration;
         }
 
         current = next;
+        ++iteration;
     }
+    return iteration;
 }
 
-void SquareRootSolver::halley_metods(double const source, double*const result){ 
-  
-  if (Implementation::_verify_init(source, result) == false){
-    return;
-  }
-
-  double current = (source > 1.0 ? source : 1.0) / 2.0;
-  constexpr double eps = 1e-15;
-
-  while(true){
-    double const first_derivative = source / (current * current);
-    double const second_derivative = -2.0 / (current * current * current);
-    
-    double const next = current - (first_derivative * (first_derivative * current - source)) / (second_derivative * first_derivative * first_derivative - source);
-    
-    if(Implementation::_is_break_condition(current, next, eps)) {
-      *result = next;
-      return;
+int SquareRootSolver::halley_metods(double const source, double* const result){
+    if (Implentation::_verify_init(source, result) == false) {
+        return -1;
     }
-    current = next;
-  }
+
+    double current = (source > 1.0 ? source : 1.0) / 2.0;
+    constexpr double eps = 1e-15;
+    int iteration = 0;
+
+    while (true) {
+        double const square = current * current;
+        double const next =
+            current * (square + 3.0 * source) / (3.0 * square + source);
+
+        if (Implentation::_is_break_condition(current, next, eps)) {
+            *result = next;
+            return iteration;
+        }
+
+        current = next;
+        ++iteration;
+    }
+    return iteration;
 }
 
