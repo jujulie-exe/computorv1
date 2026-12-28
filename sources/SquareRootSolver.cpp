@@ -1,19 +1,15 @@
 #include "include/SquareRootSolver.hpp"
 #include "include/MathHelp.hpp"
 
-bool SquareRootSolver::Implentation::_verify_init(double const source, double  *const result){
+bool SquareRootSolver::Implentation::_verify_init(double const source, double* const result){
     if (result == nullptr)
         return false;
 
-    if (source <= 0) {
-         *result = NAN;
-      if(source == 0){
-          *result = 0.0;
-      }
+    if (source != source || source < 0) {
+        *result = NAN;
         return false;
     }
     return true;
-
 }
 
 bool SquareRootSolver::Implentation::_is_break_condition(double const current, double const next, double const eps){
@@ -23,6 +19,11 @@ bool SquareRootSolver::Implentation::_is_break_condition(double const current, d
 int SquareRootSolver::newton_raphson(double const source, double* const result) {
     if (Implentation::_verify_init(source, result) == false){
       return -1;
+    }
+
+    if (source == 0){
+      *result = 0;
+      return 0;
     }
 
     double current = (source > 1.0 ? source : 1.0) / 2.0;
@@ -46,6 +47,12 @@ int SquareRootSolver::halley_metods(double const source, double* const result){
     if (Implentation::_verify_init(source, result) == false) {
         return -1;
     }
+
+    if (source == 0){
+      *result = 0;
+      return 0;
+    }
+
 
     double current = (source > 1.0 ? source : 1.0) / 2.0;
     constexpr double eps = 1e-15;
