@@ -8,7 +8,7 @@ bool SquareRootSolver::Implentation::_verify_init(double const source, double  *
     if (source <= 0) {
          *result = NAN;
       if(source == 0){
-          *result == 0.0
+          *result == 0.0;
       }
         return false;
     }

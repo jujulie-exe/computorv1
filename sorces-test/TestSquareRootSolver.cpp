@@ -16,7 +16,7 @@ static bool _almost_equal(double const real, double const aprox){
 using Solver = int (*)(double const, double* const);
 
 bool Test::SquareRootSolver::compare_square_solver_with_groud_truth( Solver solver ){
-std::vector<double> sources = {4.0, 9.0, 16.0, 25.0, 100, 321, 200000};
+std::vector<double> sources = {0.0, 0, 4.0, 9.0, 16.0, 25.0, 100, 321, 200000};
 std::vector<double> results(sources.size());
 std::vector<int> iterations(sources.size());
 
