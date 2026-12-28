@@ -5,8 +5,11 @@ bool SquareRootSolver::Implentation::_verify_init(double const source, double  *
     if (result == nullptr)
         return false;
 
-    if (source == 0.0 || source == NAN) {
-        *result = NAN;
+    if (source <= 0) {
+         *result = NAN;
+      if(source == 0){
+          *result == 0.0
+      }
         return false;
     }
     return true;
